@@ -156,6 +156,8 @@ pytest                             # 저장소 루트에서
 종목: 삼성전자(005930), SK하이닉스(000660), 카카오(035720), KODEX 200(069500), 현대차(005380). 초기 자금 2,000만원.
 출처: `docs/sample-output/bot-daily_report.json`, `docs/sample-output/bot-run_ko.log`
 
+![모의 실행 평가자산과 낙폭](docs/bot-equity.png)
+
 | 항목 | 값 |
 |---|---|
 | 최종 평가자산 | 23,214,441원 (초기 20,000,000원) |
