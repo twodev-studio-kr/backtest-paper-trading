@@ -2,7 +2,10 @@
 
 [![CI](https://github.com/twodev-studio-kr/backtest-paper-trading/actions/workflows/ci.yml/badge.svg)](https://github.com/twodev-studio-kr/backtest-paper-trading/actions/workflows/ci.yml)
 
-한국 주식·ETF의 **실제 과거 일봉**으로 동작하는 두 개의 소프트웨어 예제입니다.
+정해 둔 매매 규칙이 과거에는 어떤 결과를 냈는지 계산해 보는 프로그램(백테스트)과, 실제 돈 없이 가상으로 주문을 내 보는 프로그램(모의매매)의 예제입니다. 한국 주식·ETF의 **실제 과거 일봉**으로 동작합니다.
+
+> 의뢰인이 정한 규칙을 프로그램으로 구현하는 작업이 필요하면 → [크몽에서 의뢰하기](https://kmong.com/gig/1008477) (크몽 닉네임: 무엇이든긁어보삼)
+> 종목이나 매매 전략을 추천하지 않으며, 수익을 보장하지 않습니다.
 
 - **`backtest/`** — 롱온리 단일종목 백테스트 엔진과 과최적화(overfitting) 점검 도구. 그리드 스윕, 표본 내/표본 외(IS/OOS) 분할, 워크포워드 분석을 포함합니다.
 - **`bot/`** — 과거 일봉을 **모의(시뮬레이션) 브로커**로 재생하는 페이퍼 트레이딩 봇. 주문 상태 머신, 멱등 주문, 리스크 한도, 재시작 복구, 알림, 일일 리포트를 다룹니다.
@@ -63,7 +66,7 @@ run.py                 실행 엔트리포인트
 ```mermaid
 stateDiagram-v2
     [*] --> REQUESTED: 주문 생성
-    REQUESTED --> ACCEPTED: 거래소 접수
+    REQUESTED --> ACCEPTED: 주문 접수
     REQUESTED --> REJECTED: 사전 검증 실패
     REQUESTED --> CANCELLED: 취소
     ACCEPTED --> PARTIALLY_FILLED: 유동성 상한으로 일부 체결
@@ -147,6 +150,8 @@ pytest                             # 저장소 루트에서
 표본 내 성과가 표본 밖에서 눈에 띄게 무너진다는 점이 핵심이며, 이것이 과최적화 점검의 목적입니다.
 
 ### 모의매매 봇 — 5종목, 2025-12-29 ~ 2026-12-24 (243 거래일)
+
+아래는 봇의 주문 처리·리스크 통제·복구가 제대로 동작하는지 보기 위한 **단일 모의 실행 기록**입니다. 기간 중 하락일이 88일, 고점 대비 낙폭이 약 -22%였고, 이 결과는 미래 수익과 무관합니다. 종목은 거래량이 많은 대형주를 임의로 고른 것이며 추천이 아닙니다.
 
 종목: 삼성전자(005930), SK하이닉스(000660), 카카오(035720), KODEX 200(069500), 현대차(005380). 초기 자금 2,000만원.
 출처: `docs/sample-output/bot-daily_report.json`, `docs/sample-output/bot-run_ko.log`
