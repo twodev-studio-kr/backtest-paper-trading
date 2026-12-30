@@ -1,6 +1,6 @@
 # Runtime dependencies (pinned to the versions used to produce docs/sample-output).
 pandas==2.3.3
-numpy==2.2.6
+numpy==2.4.6
 openpyxl==3.1.5
 PyYAML==6.0.5
 finance-datareader==0.9.211
