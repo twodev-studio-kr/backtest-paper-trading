@@ -1,0 +1,11 @@
+# Runtime dependencies (pinned to the versions used to produce docs/sample-output).
+pandas==2.3.3
+numpy==2.2.6
+openpyxl==3.1.5
+PyYAML==6.0.5
+finance-datareader==0.9.211
+
+# Optional price-data fallbacks (used only if FinanceDataReader fails).
+# Uncomment if you want the pykrx / yfinance fallback paths to be available:
+# pykrx==1.2.10
+# yfinance==1.9.0

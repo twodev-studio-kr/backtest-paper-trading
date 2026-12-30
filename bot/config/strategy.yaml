@@ -1,0 +1,67 @@
+# ---------------------------------------------------------------------------
+# Trading-bot configuration.
+# Everything the client might want to change lives here so a different rule or
+# a different risk budget can be swapped in without touching the code.
+# All amounts are in KRW (원). This runs against a SIMULATED broker only.
+# ---------------------------------------------------------------------------
+
+run:
+  name: "모의투자 데일리 리플레이"
+  # Universe: a handful of real Korean tickers (stocks + one ETF).
+  symbols:
+    "005930": "삼성전자"
+    "000660": "SK하이닉스"
+    "035720": "카카오"
+    "069500": "KODEX 200"
+    "005380": "현대차"
+  start: "2025-12-27"      # ~1 year of daily bars
+  end: "2026-12-26"
+  initial_cash: 20000000   # 초기 투자금 2,000만원
+
+# Strategy is pluggable: pick "ma_cross" or "volatility_breakout".
+strategy:
+  type: "ma_cross"
+  ma_cross:
+    short_window: 5        # 단기 이동평균 (영업일)
+    long_window: 20        # 장기 이동평균 (영업일)
+  volatility_breakout:
+    k: 0.5                 # 변동성 돌파 계수
+    ma_filter: 5           # 추세 필터용 이동평균
+
+# How much of available cash a single BUY signal tries to deploy per symbol.
+sizing:
+  cash_fraction_per_order: 0.25   # 신호당 가용 현금의 25%까지
+
+# Fill simulation (PaperBroker). Deterministic, no randomness.
+execution:
+  commission_rate: 0.00015   # 매매 수수료 0.015%
+  sell_tax_rate: 0.0018      # 매도 거래세 0.18% (증권거래세+농특세 근사)
+  slippage_rate: 0.001       # 체결 슬리피지 0.1%
+  # Per-bar liquidity cap: a single order cannot take more than this fraction
+  # of the day's traded volume. Orders above it are PARTIALLY filled.
+  max_volume_fraction: 0.0005
+  # A buy order is REJECTED if the fill price would gap up beyond this vs the
+  # previous close (chase-protection: do not buy into a runaway overnight gap).
+  reject_gap_up: 0.09
+
+# Risk controls — the real selling point.
+risk:
+  max_position_value: 6000000   # 종목당 최대 보유 금액 600만원
+  max_order_value: 3000000      # 1회 주문 최대 금액 300만원
+  daily_loss_limit: 700000      # 일일 손실 한도 70만원 -> 넘으면 당일 신규매매 중지(킬스위치)
+  max_total_drawdown: 8000000   # 누적 손실 한도 800만원 -> 전면 킬스위치(백스톱)
+
+ops:
+  # Simulated broker transient fault: when a symbol moves more than this vs the
+  # previous close, the first exchange-submit attempt is modelled as a transient
+  # "접수 지연" so the retry + alert path is exercised with REAL volatile days.
+  # The order still goes through on retry; only an extra alert is produced.
+  transient_delay_threshold: 0.08
+  max_submit_retries: 3
+
+paths:
+  data_dir: "data"
+  output_dir: "output"
+  db_file: "output/trading.db"
+  run_log: "output/run_ko.log"
+  messages_log: "output/messages.log"

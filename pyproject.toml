@@ -1,0 +1,19 @@
+[project]
+name = "backtest-paper-trading"
+version = "0.1.0"
+description = "Long-only backtest engine with overfitting checks, and a paper-trading bot that replays real historical bars through a simulated broker."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [".venv", "backtest/output", "bot/output"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["bot/tests", "backtest/tests"]
+addopts = "-q"
